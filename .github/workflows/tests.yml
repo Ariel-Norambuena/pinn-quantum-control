@@ -1,0 +1,19 @@
+name: CPU tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -e '.[test,plots]'
+      - run: python -m pytest -q
+      - run: python -m quantum_pinn transfer --device cpu --steps 2 --collocation-points 8 --width 8 --depth 1 --validation-samples 65

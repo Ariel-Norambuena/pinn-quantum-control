@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantum-pinn-control"
+version = "0.1.0"
+description = "Physics-informed quantum control with PyTorch and independent QuTiP validation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Ariel Norambuena"}]
+dependencies = [
+  "numpy>=1.26",
+  "qutip>=5.2,<6",
+  "torch>=2.4,<3",
+]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.8"]
+test = ["pytest>=8"]
+
+[project.urls]
+Repository = "https://github.com/Ariel-Norambuena/pinn-quantum-control"
+Documentation = "https://ariel-norambuena.github.io/pinn-quantum-control/"
+
+[tool.setuptools.packages.find]
+include = ["quantum_pinn*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

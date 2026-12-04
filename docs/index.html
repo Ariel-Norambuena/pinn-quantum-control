@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn physics-informed quantum control with inspectable PyTorch examples and independent QuTiP validation. An open scientific community project.">
+  <meta name="theme-color" content="#153749">
+  <title>Quantum PINN · Physics-informed quantum control</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#" aria-label="Quantum PINN home"><span class="brand-symbol" aria-hidden="true">q<span>p</span></span><span>Quantum <strong>PINN</strong></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#learn">Learn</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#validation">Validation</a>
+        <a href="#community">Community</a>
+        <a class="nav-source" href="https://github.com/Ariel-Norambuena/pinn-quantum-control">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Open scientific software</p>
+        <h1 id="hero-title">Quantum PINN Control</h1>
+        <p class="hero-lead">Design smooth controls from a quantum dynamics model.</p>
+        <p class="hero-description">Work through small quantum systems, learn controls with PyTorch, and check the resulting dynamics independently with QuTiP.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#quickstart">Run your first example</a>
+          <a class="button button-secondary" href="https://github.com/Ariel-Norambuena/pinn-quantum-control/blob/main/README.md">Read the package guide</a>
+        </div>
+        <p class="hero-footnote"><code>quantum_pinn</code><span aria-hidden="true"> / </span>CPU and CUDA workflows</p>
+      </div>
+
+      <figure class="workflow-figure">
+        <div class="figure-heading"><span class="eyebrow">The working loop</span><span class="figure-tag">Model first</span></div>
+        <div class="model-equation" aria-label="The time-dependent Hamiltonian is a drift Hamiltonian plus a sum of control fields times control Hamiltonians"><var>H</var>(<var>t</var>) = <var>H</var><sub>0</sub> + <span class="sum">∑</span><sub>k</sub> <var>u</var><sub>k</sub>(<var>t</var>) <var>H</var><sub>k</sub></div>
+        <svg class="pulse-schematic" viewBox="0 0 440 150" role="img" aria-labelledby="pulse-title pulse-description">
+          <title id="pulse-title">An illustrative control field</title>
+          <desc id="pulse-description">A smooth curve between an initial and a final time, above a schematic time axis. It illustrates a control waveform and does not represent simulation data.</desc>
+          <defs><pattern id="pulse-grid" width="44" height="30" patternUnits="userSpaceOnUse"><path d="M44 0H0V30" fill="none" stroke="currentColor" stroke-width="0.6"/></pattern></defs>
+          <rect x="22" y="12" width="396" height="112" fill="url(#pulse-grid)" class="schematic-grid"/>
+          <path d="M22 116H418" class="schematic-axis"/>
+          <path d="M24 116 C54 116 51 99 75 70 S113 21 142 49 S178 124 207 100 S247 19 277 40 S320 124 349 93 S386 116 416 116" class="schematic-pulse"/>
+          <circle cx="24" cy="116" r="3.5" class="schematic-dot"/><circle cx="416" cy="116" r="3.5" class="schematic-dot"/>
+          <text x="22" y="144">0</text><text x="409" y="144">T</text><text x="26" y="26">u(t)</text>
+        </svg>
+        <ol class="workflow-steps" aria-label="Control design workflow">
+          <li><span>Specify</span><strong>Hamiltonian &amp; target</strong></li>
+          <li><span>Learn</span><strong>Shared control fields</strong></li>
+          <li><span>Validate</span><strong>Independent propagation</strong></li>
+        </ol>
+        <figcaption>Schematic workflow. The curve is an illustration, not a reported result.</figcaption>
+      </figure>
+    </section>
+
+<section class="section shell" id="learn" aria-labelledby="learn-title">
+      <div class="section-intro"><p class="eyebrow">A route into the subject</p><h2 id="learn-title">Quantum control tutorials</h2><p>Start with state transfer. Introduce an environment. Then ask one control to implement a gate for every input.</p></div>
+      <div class="learning-path">
+        <article class="learning-step">
+          <div class="step-marker" aria-hidden="true"><span>ψ</span></div>
+          <div><p class="step-kind">Two-level system</p><h3>State transfer</h3><p>Connect an initial state to a target. Inspect the dynamics, boundary conditions, and learned control before changing the model.</p><code class="case-command">python -m quantum_pinn transfer --device auto</code><p><a href="https://github.com/Ariel-Norambuena/pinn-quantum-control/blob/main/tutorials/01_state_transfer.md">Open tutorial</a></p></div>
+        </article>
+        <article class="learning-step">
+          <div class="step-marker" aria-hidden="true"><span>Λ</span></div>
+          <div><p class="step-kind">Open-system dynamics</p><h3>The open lambda system</h3><p>Learn pump and Stokes fields in a three-level model. Make the collapse operators and their rate conventions explicit.</p><code class="case-command">python -m quantum_pinn lambda --device auto</code><p><a href="https://github.com/Ariel-Norambuena/pinn-quantum-control/blob/main/tutorials/02_lambda_transfer.md">Open tutorial</a></p></div>
+        </article>
+        <article class="learning-step">
+          <div class="step-marker" aria-hidden="true"><span>H</span></div>
+          <div><p class="step-kind">One-qubit gate</p><h3>Hadamard</h3><p>Move from a single trajectory to a gate objective. Check how a shared pulse acts on different inputs, rather than relying on one final state.</p><code class="case-command">python -m quantum_pinn hadamard --device auto</code><p><a href="https://github.com/Ariel-Norambuena/pinn-quantum-control/blob/main/tutorials/03_gate_control.md">Open tutorial</a></p></div>
+        </article>
+        <article class="learning-step">
+          <div class="step-marker" aria-hidden="true"><span>⊕</span></div>
+          <div><p class="step-kind">Two-qubit gates</p><h3>CX, then the path to CZ</h3><p>Explore the CX example with a declared interaction and local controls. CZ is an extension to develop and validate under explicitly stated resources.</p><code class="case-command">python -m quantum_pinn cx --device auto --steps 4800</code><p><a href="https://github.com/Ariel-Norambuena/pinn-quantum-control/blob/main/tutorials/04_advanced_cx.md">Open tutorial</a></p><span class="inline-note">CZ extension: work in progress</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="quickstart-section" id="quickstart" aria-labelledby="quickstart-title">
+      <div class="shell quickstart-layout">
+        <div class="quickstart-copy"><p class="eyebrow">Start locally</p><h2 id="quickstart-title">Installation and first run</h2><p>Clone the repository, activate a Python environment, and install the package in editable mode.</p><p>For an NVIDIA GPU, install the PyTorch build suited to your operating system and driver using the <a href="https://pytorch.org/get-started/locally/">official PyTorch installation selector</a>. Do this before installing the project.</p>
+          <details><summary>Create and activate an environment</summary><p>Create it from the repository directory:</p><pre><code>python -m venv .venv</code></pre><p>Windows PowerShell:</p><pre><code>.venv\Scripts\Activate.ps1</code></pre><p>Linux or macOS:</p><pre><code>source .venv/bin/activate</code></pre></details>
+          <p class="small-text">The package guide is the source of truth for supported Python versions, options, and outputs.</p>
+        </div>
+        <div class="terminal-stack">
+          <div class="terminal"><div class="terminal-bar"><span>Install &amp; run</span><span>Python CLI</span></div><pre><code><span class="code-comment"># Get the source</span>
+git clone https://github.com/Ariel-Norambuena/pinn-quantum-control.git
+cd pinn-quantum-control
+
+<span class="code-comment"># In your activated environment</span>
+python -m pip install -e .
+
+<span class="code-comment"># Learn a transfer control</span>
+python -m quantum_pinn transfer --device auto --steps 1500 --output transfer.json</code></pre></div>
+          <div class="quickstart-notes"><div><strong>Want plots?</strong><code>python -m pip install -e ".[plots]"</code></div><div><strong>Inspect the available options</strong><code>python -m quantum_pinn --help</code></div></div>
+          <p class="run-note">The CLI automatically repropagates with QuTiP and prints a JSON report. <code>--output transfer.json</code> also saves that report. A fixed training budget does not guarantee convergence.</p>
+          <details class="cuda-check"><summary>Check whether PyTorch can access CUDA</summary><pre><code>python -c "import torch; print(torch.cuda.is_available())"</code></pre><p>A CUDA-capable GPU needs a compatible driver and PyTorch build. Use the package's CPU option when CUDA is unavailable. Run <code>--help</code> for device choices.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="validation" aria-labelledby="validation-title">
+      <div class="section-heading"><div><p class="eyebrow">A separate numerical check</p><h2 id="validation-title">Independent validation with QuTiP</h2></div><p>A small training loss is a diagnostic of the training problem. Gate performance has to be checked with the dynamics and the target that you intend to implement.</p></div>
+      <div class="validation-flow" aria-label="Validation sequence"><span><small>Design</small>PyTorch</span><span><small>Hold fixed</small>Control fields</span><span><small>Repropagate</small>QuTiP</span><span><small>Inspect</small>Physical metrics</span></div>
+      <div class="validation-columns"><article><h3>Match the model</h3><p>Carry the same Hamiltonian, units, initial conditions, time interval, and collapse operators into the independent solver. Distinguish model agreement from hardware calibration.</p></article><article><h3>Check convergence</h3><p>Refine the evaluation grid and solver tolerances with the pulse held fixed. Record seeds and optimizer settings so another person can reproduce the calculation.</p></article><article><h3>Name the metric</h3><p>Separate state-transfer population, process fidelity, and average gate fidelity. Report survival and leakage when the computational subspace is not preserved.</p></article></div>
+      <p class="text-link"><a href="https://qutip.readthedocs.io/en/stable/guide/dynamics/dynamics-master.html">Read QuTiP's Schrödinger and Lindblad solver guide</a></p>
+    </section>
+
+    <section class="research-section" id="research" aria-labelledby="research-title">
+      <div class="shell research-layout"><div><p class="eyebrow">Scope &amp; scientific context</p><h2 id="research-title">Scientific scope</h2><p>These examples support learning, numerical experiments, and contributions that others can check. They do not establish a universal advantage over other optimizers or certify an experimentally delivered gate.</p><p>Hardware transfer functions, calibrated noise, scalable many-qubit control, and higher-level extensions remain work in progress. State the constraints and compare methods under matched resources when making performance claims.</p></div><aside class="reading-list" aria-labelledby="reading-title"><h3 id="reading-title">Read the primary research</h3><ol><li><a href="https://doi.org/10.1103/PhysRevLett.132.010801">Physics-Informed Neural Networks for Quantum Control</a><span>Norambuena et al. · Physical Review Letters 132, 010801 (2024)</span></li><li><a href="https://doi.org/10.1103/PhysRevResearch.4.023155">Robust quantum gates using smooth pulses and physics-informed neural networks</a><span>Güngördü &amp; Kestner · Physical Review Research 4, 023155 (2022)</span></li><li><a href="https://arxiv.org/abs/2611.03851">High-fidelity quantum gate learning via physics-informed neural networks</a><span>Fabra et al. · arXiv:2611.03851 (2026), preprint</span></li></ol><p>These papers provide scientific context. Example outputs should be evaluated on their own documented model and settings.</p></aside></div>
+    </section>
+
+    <section class="section shell community-section" id="community" aria-labelledby="community-title"><div class="community-intro"><p class="eyebrow">Built through shared work</p><h2 id="community-title">Contribute an example</h2><p>Useful contributions can be small: clarify a convention, reproduce a trajectory, improve an example, or test an independent calculation.</p><div class="actions"><a class="button button-primary" href="https://github.com/Ariel-Norambuena/pinn-quantum-control/issues">Ask or report an issue</a><a class="button button-secondary" href="https://github.com/Ariel-Norambuena/pinn-quantum-control/pulls">Contribute a change</a></div></div><div class="contribution-note"><h3>Include enough to reproduce it</h3><ul><li>The example and exact command.</li><li>Model parameters, units, and target.</li><li>Python, PyTorch, and QuTiP versions; device and seed.</li><li>Training settings and independent validation results.</li></ul><p>Keep issue reports focused and share only material you have permission to make public.</p><a href="https://github.com/Ariel-Norambuena/pinn-quantum-control/blob/main/README.md">Open the repository guide</a></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="shell footer-inner"><div><a class="footer-brand" href="#">Quantum PINN</a><p>Physics-informed quantum control, in the open.</p></div><div class="footer-links"><a href="https://github.com/Ariel-Norambuena/pinn-quantum-control">Source repository</a><a href="https://github.com/Ariel-Norambuena/pinn-quantum-control/blob/main/LICENSE">MIT code license</a><a href="#research">References</a></div></div><p class="shell footer-note">Original site illustration. Referenced publications and third-party software retain their own licenses.</p></footer>
+</body>
+</html>
